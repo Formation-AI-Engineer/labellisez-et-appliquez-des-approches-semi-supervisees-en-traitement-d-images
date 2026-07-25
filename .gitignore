@@ -17,3 +17,6 @@ outputs/
 # Divers
 .DS_Store
 ~$*
+
+# IDE
+.idea/
