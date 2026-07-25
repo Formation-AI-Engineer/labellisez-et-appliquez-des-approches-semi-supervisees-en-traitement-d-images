@@ -1,0 +1,19 @@
+# Données (médicales, volumineuses) — seul data/README.md est suivi
+data/*
+!data/README.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Modèles et sorties
+models/
+outputs/
+*.pt
+*.pth
+
+# Divers
+.DS_Store
+~$*
