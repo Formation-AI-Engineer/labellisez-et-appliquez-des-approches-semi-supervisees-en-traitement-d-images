@@ -7,6 +7,7 @@ labellisée, un petit sous-ensemble est annoté normal/cancéreux par des radiol
 > Projet OpenClassrooms — consignes dans les 3 PDF à la racine.
 > Compréhension détaillée : [`docs/comprehension-mission.md`](docs/comprehension-mission.md)
 > · Plan de travail : [`docs/organisation-du-travail.md`](docs/organisation-du-travail.md)
+> · Suivi des tâches : [`docs/plan-de-taches.md`](docs/plan-de-taches.md)
 
 ## La mission en bref
 

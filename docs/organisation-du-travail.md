@@ -15,6 +15,7 @@ Projet10/
 ├── docs/
 │   ├── comprehension-mission.md # ✅ fait — contexte, étapes, contraintes, DoD
 │   ├── organisation-du-travail.md
+│   ├── plan-de-taches.md        # suivi d'avancement, tâche par tâche (à cocher)
 │   └── (à venir : choix-methodo.md, passage-a-echelle.md, préparation soutenance)
 ├── data/                        # dataset (non versionné) — voir data/README.md
 ├── notebooks/

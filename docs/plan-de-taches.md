@@ -1,0 +1,197 @@
+# Plan de tâches — Projet 10 (BrainScanAI)
+
+> Suivi d'avancement. On coche `[x]` au fur et à mesure.
+> Sources : [`comprehension-mission.md`](comprehension-mission.md) (contexte, étapes, DoD)
+> et [`organisation-du-travail.md`](organisation-du-travail.md) (ordre de travail, garde-fous).
+>
+> Légende : ⚠️ = point de vigilance méthodologique (fuite de données / consigne stricte).
+
+## Étape 0 — Environnement et données
+
+- [x] `uv sync` — environnement Python (torch, torchvision, scikit-learn…)
+- [x] Récupérer le dataset de la mission et le déposer dans `data/raw/`
+- [x] Vérifier la structure réelle : `avec_labels/{cancer,normal}` (50 + 50) et
+      `sans_label` (1406) — soit 1506 `.jpg`, et non les 1500 annoncés par la notice
+- [x] Vérifier le GPU disponible (`torch.cuda.is_available()`) et noter le matériel
+      (sert au chiffrage du passage à l'échelle, étape 4)
+- [x] Décider et écrire la politique de reproductibilité : `SEED = 42` partout
+      (splits, K-Means, init CNN, dataloaders)
+
+## Étape 1 — Import et exploration (notebook 1, §1)
+
+- [x] Construire l'index des images : chemin, dossier d'origine, label fort si connu
+      → `DataFrame` sauvegardé dans `data/processed/`
+- [x] Statistiques de format : résolution réelle (la notice annonce 512×512, à vérifier),
+      nombre de canaux (RGB vs niveaux de gris), mode et profondeur, poids des fichiers
+      → **1506 images en 512×512, toutes stockées en RGB mais 1496 avec R = V = B**
+- [x] Élucider les **10 images non monochromes** (§1.2.2) : la couleur vient de
+      filigranes et de bandeaux de texte incrustés sur les bords, **jamais sur le
+      cerveau** → aucune fuite par annotation, le passage en niveaux de gris est sans
+      risque ; en revanche le dataset est visiblement **agrégé depuis plusieurs sources**
+      (marquages de console : numéros de coupe, paramètres de fenêtrage)
+- [x] Distribution des intensités (histogrammes) : contraste, images trop sombres /
+      saturées, éventuels artefacts
+- [x] Passer au crible les **images potentiellement problématiques** (§1.3.1) : contraste
+      dans le 1er centile, image quasi noire, image jamais éclairée → **16 images**
+      ressortent, toutes par le seul critère de contraste et **toutes lisibles**
+      (fenêtrage sombre, pas de fichier corrompu) → **conservées**, aucun filtre appliqué
+- [x] Planche d'images d'exemple : quelques `normal` vs quelques `cancer`, plus un
+      échantillon de `sans_label` — observations écrites
+- [x] ⚠️ **Doublons exacts (MD5)** : 90 groupes de fichiers identiques, dont **31 images
+      labellisées présentes aussi dans `sans_label` sous un autre UUID** → 1410 images
+      uniques. Règle de déduplication documentée : retirer les copies du jeu non
+      labellisé, garder l'original labellisé — sinon fuite entre jeu faible et jeu
+      fort/test
+- [x] ⚠️ **Doublons visuels (le MD5 ne suffit pas)** : comparaison des vignettes 32×32
+      **et de leurs miroirs** → 81 groupes / 88 images supplémentaires, dont
+      **16 images fortes encore clonées dans `sans_label` (11 par retournement
+      horizontal)**. Le dataset a visiblement déjà été augmenté par symétrie ; un CNN
+      étant invariant par symétrie, la fuite aurait été totale et invisible
+- [x] Vérifier l'équilibre des classes du jeu fort → **46 normal / 50 cancer** après
+      déduplication complète : quasi équilibré, à mentionner dans la justification
+      des métriques
+- [x] Mesurer les **variables de contrôle** à croiser avec les clusters en §5 :
+      `intensite_std` (contraste, mesuré en §1.3 — sépare déjà les classes à
+      **AUC 0,81**, donc biais potentiel) et `symetrie` (plan de coupe, mesuré en
+      §1.7.1 — ~9 % de sagittales, **AUC 0,53**, donc facteur de confusion sans lien
+      avec la classe). Les deux colonnes sont enregistrées dans
+      `inventaire_dedup.parquet`
+- [x] Échantillon réduit : non nécessaire pour l'exploration (passe complète en
+      quelques secondes sur 39 Mo, résultat mis en cache en parquet) ; l'échantillonnage
+      sert aux planches visuelles. À réévaluer pour l'extraction de features (§3)
+- [x] Rédiger la synthèse d'exploration (cellule markdown de conclusion §1)
+
+## Étape 2 — Constitution des jeux fort / faible / test (notebook 1, §2)
+
+- [ ] Partir de `data/processed/inventaire_dedup.parquet` (produit par le notebook 1,
+      §1.6) : **1322 images exploitables = 96 fortes (46 normal / 50 cancer) + 1226
+      non labellisées**. Déduplication déjà appliquée (MD5, puis doublons visuels et
+      copies retournées) ; ne jamais repartir du dossier brut
+- [ ] ⚠️ **Geler le jeu de test AVANT tout clustering et tout entraînement** :
+      prélever un test stratifié dans le jeu fort (ex. 30 % → 15 cancer + 14 normal),
+      sauvegarder la liste des fichiers dans `data/processed/`. Reste ~67 images
+      fortes pour l'entraînement : intervalles de confiance larges, à annoncer
+- [ ] Définir le jeu **fort d'entraînement** (le reste des images labellisées)
+- [ ] Définir le jeu **non labellisé** (`sans_label` dédupliqué, purgé des images
+      identiques à des images fortes)
+- [ ] ⚠️ Écrire un contrôle automatique d'absence de recouvrement entre les trois
+      jeux (par chemin **et** par hash) — assertion qui échoue si fuite
+- [ ] Documenter les effectifs finaux de chaque jeu dans un tableau
+
+## Étape 3 — Preprocessing et extraction de features (notebook 1, §3)
+
+- [ ] Pipeline de preprocessing : redimensionnement 224×224, conversion RGB si
+      niveaux de gris, `ToTensor`, normalisation aux statistiques ImageNet
+- [ ] Charger un **ResNet pré-entraîné** (ResNet50) avec **toutes les couches gelées**
+      (`requires_grad = False`, `model.eval()`, `torch.no_grad()`)
+- [ ] Extraire les embeddings (sortie avant la couche de classification, 2048-d)
+      pour **toutes** les images, en batchs
+- [ ] Tester au moins une variante d'extraction (autre couche, ou autre backbone type
+      DenseNet/VGG) et comparer — la consigne demande plusieurs algorithmes testés
+- [ ] Sauvegarder les features (`.npy` ou `.parquet`) + l'index associé dans
+      `data/processed/`, avec les métadonnées du modèle (nom, couche, preprocessing)
+      pour la reproductibilité (DoD §1)
+- [ ] Noter le temps d'extraction par image / par batch → **entrée directe du
+      chiffrage du passage à l'échelle**
+
+## Étape 4 — Analyse non supervisée et labellisation faible (notebook 1, §4-5)
+
+- [ ] Standardiser les features (`StandardScaler`, fit sur le train uniquement)
+- [ ] **PCA** : courbe de variance expliquée, choix du nombre de composantes,
+      projection 2D
+- [ ] **t-SNE** : projection 2D, colorée par label fort là où il existe
+      (titres, axes, légendes lisibles — critère du référentiel)
+- [ ] **K-Means** avec `k=2`, sur les features (et/ou après PCA) — comparer les deux
+- [ ] **DBSCAN** : recherche de `eps`/`min_samples`, gestion des points de bruit
+- [ ] Calculer l'**ARI** de chaque clustering contre les labels forts, plus une
+      métrique interne (silhouette) — tableau comparatif
+- [ ] Choisir la méthode de clustering retenue et **justifier** le choix par écrit
+- [ ] Aligner les numéros de clusters sur les classes (via les labels forts) et
+      attribuer les **labels faibles** aux images non labellisées
+- [ ] ⚠️ Sauvegarder les labels faibles dans un fichier **distinct** des labels forts
+- [ ] Interpréter : que sépare réellement le clustering ? Croiser les clusters obtenus
+      avec les deux variables de contrôle mesurées au notebook 1 : **`intensite_std`**
+      (AUC 0,81 sur la classe → un ARI correct pourrait n'être qu'un effet de
+      fenêtrage) et **`symetrie`** (plan de coupe, AUC 0,53 → facteur de confusion qui
+      abaissera l'ARI). Inspection visuelle de quelques images par cluster
+- [ ] Rédiger les conclusions du notebook 1 (qualité de la structure, limites,
+      fichiers transmis au notebook 2)
+
+## Étape 5 — Approche semi-supervisée (notebook 2)
+
+- [ ] Recharger les jeux préparés + revérifier les effectifs, l'équilibre et
+      l'absence de recouvrement (assertions rejouées)
+- [ ] Définir le **modèle CNN** et la boucle d'entraînement/évaluation réutilisables
+      (mêmes hyperparamètres pour les deux protocoles : seule la donnée change)
+- [ ] Choisir et **justifier les métriques** : recall prioritaire (le faux négatif —
+      tumeur ratée — est l'erreur la plus grave), F1 en synthèse, matrice de confusion ;
+      expliquer pourquoi l'accuracy seule ne suffit pas
+- [ ] **Baseline supervisée** : entraînement sur le jeu fort seul → évaluation sur le
+      test gelé
+- [ ] **Semi-supervisé étape A** : entraînement sur le jeu faiblement labellisé
+      → évaluation intermédiaire sur le test gelé
+- [ ] **Semi-supervisé étape B** : poursuite de l'entraînement du **même** modèle sur
+      le jeu fortement labellisé → évaluation finale
+- [ ] ⚠️ Vérifier que le test gelé n'a été vu par **aucun** des deux protocoles
+- [ ] Tester une variante côté modèle (ResNet fine-tunée vs petit CNN dédié, ou
+      gel partiel vs total) pour satisfaire l'exigence « plusieurs algorithmes »
+- [ ] Comparaison chiffrée : tableau recall / F1 / accuracy par protocole, matrices
+      de confusion côte à côte, courbes d'apprentissage
+- [ ] Lecture métier : le semi-supervisé apporte-t-il un gain ? Sous quelles
+      conditions (qualité des labels faibles, volume, équilibre) ?
+- [ ] Rédiger les conclusions et recommandations du notebook 2
+
+## Étape 6 — Chiffrage du passage à l'échelle (docs)
+
+- [ ] Créer `docs/passage-a-echelle.md`
+- [ ] Mesurer le débit réel du pipeline d'inférence (images/seconde sur le matériel
+      utilisé) et extrapoler à **4 M d'images** → heures GPU nécessaires
+- [ ] Chiffrer le coût cloud : instances à la demande vs **spot/préemptibles**,
+      traitement par batch, stockage et transfert des données
+- [ ] Comparer au budget : **5 000 € pour 4 M d'images = 0,125 centime par image**
+      (référence actuelle : 300 € pour ce dataset)
+- [ ] Prévoir la part du budget pour le **contrôle qualité humain par échantillonnage**
+- [ ] Traiter les cas ambigus : seuil de confiance → revue radiologue ; monitoring
+      de dérive
+- [ ] Conclure : faisable ou non, et **sous quelles conditions** (réponse attendue
+      par Clara)
+
+## Étape 7 — Support de présentation (livrable 3)
+
+- [ ] Trame des slides (15 max) : contexte → données → méthode → résultats →
+      recommandation → passage à l'échelle
+- [ ] Exporter les figures clés vers `assets/` (t-SNE des clusters, matrices de
+      confusion, tableau comparatif des métriques)
+- [ ] Rédiger les slides
+- [ ] Relecture : lisibilité des graphiques, justification de chaque choix méthodo
+- [ ] Export PDF → `livrables/Camara_Lamine_3_Support_072026.pdf`
+
+## Étape 8 — Soutenance
+
+- [ ] Script minuté 15 min (refusé si < 10 ou > 20)
+- [ ] Anticiper les objections de « Clara » : pourquoi k=2 ? pourquoi ce backbone ?
+      ARI faible, et alors ? comment garantis-tu l'absence de fuite ? pourquoi le
+      recall ? le semi-supervisé vaut-il le coup ?
+- [ ] Fiche d'autoévaluation complétée avant la session mentor
+- [ ] Répétition à blanc
+
+## Garde-fous à revérifier en continu
+
+- [ ] Jeux « faiblement » et « fortement » labellisés jamais mélangés
+- [ ] Test set gelé au début, jamais vu par aucun modèle évalué
+- [ ] Déduplication appliquée : MD5 (31 images fortes clonées) **et** doublons visuels
+      avec miroirs (16 de plus, dont 11 par retournement) — travailler depuis
+      `inventaire_dedup.parquet`, jamais depuis `data/raw/`
+- [ ] Plusieurs algorithmes testés (clustering ; variantes côté features et CNN)
+- [ ] Métriques justifiées par l'erreur la plus grave (FN → recall/F1)
+- [ ] Definition of done écrite et suivie (`comprehension-mission.md` §5)
+- [ ] Graphiques lisibles (titres, axes, légendes) — critère explicite du référentiel
+- [ ] Notebooks exécutables de bout en bout, sans chemin absolu
+
+## Checklist de dépôt
+
+- [ ] `livrables/Camara_Lamine_1_Notebook_072026.ipynb` — features + preprocessing +
+      non-supervisé + clustering
+- [ ] `livrables/Camara_Lamine_2_Notebook_072026.ipynb` — approche semi-supervisée
+- [ ] `livrables/Camara_Lamine_3_Support_072026.pdf` — 15 slides max
+- [ ] Zip `Titre_du_projet_Camara_Lamine` déposé sur la plateforme
