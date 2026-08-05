@@ -81,7 +81,7 @@
 - [x] Définir le jeu **fort d'entraînement** (le reste des images labellisées)
 - [x] Définir le jeu **non labellisé** (`sans_label` dédupliqué, purgé des images
       identiques à des images fortes)
-- [ ] ⚠️ Écrire un contrôle automatique d'absence de recouvrement entre les trois
+- [x] ⚠️ Écrire un contrôle automatique d'absence de recouvrement entre les trois
       jeux (par chemin **et** par hash) — assertion qui échoue si fuite
 - [ ] Documenter les effectifs finaux de chaque jeu dans un tableau
 
