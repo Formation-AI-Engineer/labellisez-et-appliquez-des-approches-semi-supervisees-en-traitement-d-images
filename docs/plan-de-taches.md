@@ -79,7 +79,7 @@
       sauvegarder la liste des fichiers dans `data/processed/`. Reste ~67 images
       fortes pour l'entraînement : intervalles de confiance larges, à annoncer
 - [x] Définir le jeu **fort d'entraînement** (le reste des images labellisées)
-- [ ] Définir le jeu **non labellisé** (`sans_label` dédupliqué, purgé des images
+- [x] Définir le jeu **non labellisé** (`sans_label` dédupliqué, purgé des images
       identiques à des images fortes)
 - [ ] ⚠️ Écrire un contrôle automatique d'absence de recouvrement entre les trois
       jeux (par chemin **et** par hash) — assertion qui échoue si fuite
