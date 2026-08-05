@@ -31,7 +31,7 @@
       (marquages de console : numéros de coupe, paramètres de fenêtrage)
 - [x] Distribution des intensités (histogrammes) : contraste, images trop sombres /
       saturées, éventuels artefacts
-- [x] Passer au crible les **images potentiellement problématiques** (§1.3.1) : contraste
+- [x] Passer au crible les **images potentiellement problématiques** (§1.3) : contraste
       dans le 1er centile, image quasi noire, image jamais éclairée → **16 images**
       ressortent, toutes par le seul critère de contraste et **toutes lisibles**
       (fenêtrage sombre, pas de fichier corrompu) → **conservées**, aucun filtre appliqué
@@ -50,12 +50,19 @@
 - [x] Vérifier l'équilibre des classes du jeu fort → **46 normal / 50 cancer** après
       déduplication complète : quasi équilibré, à mentionner dans la justification
       des métriques
-- [x] Mesurer les **variables de contrôle** à croiser avec les clusters en §5 :
-      `intensite_std` (contraste, mesuré en §1.3 — sépare déjà les classes à
-      **AUC 0,81**, donc biais potentiel) et `symetrie` (plan de coupe, mesuré en
-      §1.7.1 — ~9 % de sagittales, **AUC 0,53**, donc facteur de confusion sans lien
-      avec la classe). Les deux colonnes sont enregistrées dans
-      `inventaire_dedup.parquet`
+- [x] ⚠️ **Constat majeur (§1.7)** : les deux classes ne diffèrent pas d'abord par la
+      tumeur mais par le **protocole d'acquisition** — `normal` = axial, T2/FLAIR,
+      cadré sur le cerveau ; `cancer` = T1 injecté, trois plans, champ large jusqu'au
+      cou. Deux sources agrégées : un modèle peut classer le protocole au lieu de la
+      pathologie
+- [x] Mesurer les **trois variables de contrôle** à croiser avec les clusters en §5,
+      toutes enregistrées dans `inventaire_dedup.parquet` :
+      - `intensite_std` (contraste, §1.3) — **AUC 0,80**, le biais principal
+      - `debord_bas` (champ de vue : cou sortant par le bas du cadre, §1.7.1) —
+        **AUC 0,69**, et corrélation −0,10 avec le contraste, donc axe indépendant
+      - `symetrie` (sagittal, §1.7.1) — **AUC 0,53**, mais c'est une *annulation*
+        (cancer a plus de sagittales ET plus de coronales) : aveugle au coronal,
+        à ne jamais lire seule
 - [x] Échantillon réduit : non nécessaire pour l'exploration (passe complète en
       quelques secondes sur 39 Mo, résultat mis en cache en parquet) ; l'échantillonnage
       sert aux planches visuelles. À réévaluer pour l'extraction de features (§3)
@@ -110,10 +117,12 @@
       attribuer les **labels faibles** aux images non labellisées
 - [ ] ⚠️ Sauvegarder les labels faibles dans un fichier **distinct** des labels forts
 - [ ] Interpréter : que sépare réellement le clustering ? Croiser les clusters obtenus
-      avec les deux variables de contrôle mesurées au notebook 1 : **`intensite_std`**
-      (AUC 0,81 sur la classe → un ARI correct pourrait n'être qu'un effet de
-      fenêtrage) et **`symetrie`** (plan de coupe, AUC 0,53 → facteur de confusion qui
-      abaissera l'ARI). Inspection visuelle de quelques images par cluster
+      avec les trois variables de contrôle mesurées au notebook 1 : **`intensite_std`**
+      (AUC 0,80 → un ARI correct pourrait n'être qu'un effet de fenêtrage),
+      **`debord_bas`** (AUC 0,69, indépendant du contraste → un ARI correct pourrait
+      tout autant n'être qu'un effet de protocole d'acquisition) et **`symetrie`**
+      (AUC 0,53, aveugle au coronal → à ne pas lire seule). Inspection visuelle de
+      quelques images par cluster
 - [ ] Rédiger les conclusions du notebook 1 (qualité de la structure, limites,
       fichiers transmis au notebook 2)
 
