@@ -83,7 +83,7 @@
       identiques à des images fortes)
 - [x] ⚠️ Écrire un contrôle automatique d'absence de recouvrement entre les trois
       jeux (par chemin **et** par hash) — assertion qui échoue si fuite
-- [ ] Documenter les effectifs finaux de chaque jeu dans un tableau
+- [x] Documenter les effectifs finaux de chaque jeu dans un tableau
 
 ## Étape 3 — Preprocessing et extraction de features (notebook 1, §3)
 
