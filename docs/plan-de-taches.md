@@ -70,7 +70,7 @@
 
 ## Étape 2 — Constitution des jeux fort / faible / test (notebook 1, §2)
 
-- [ ] Partir de `data/processed/inventaire_dedup.parquet` (produit par le notebook 1,
+- [x] Partir de `data/processed/inventaire_dedup.parquet` (produit par le notebook 1,
       §1.6) : **1322 images exploitables = 96 fortes (46 normal / 50 cancer) + 1226
       non labellisées**. Déduplication déjà appliquée (MD5, puis doublons visuels et
       copies retournées) ; ne jamais repartir du dossier brut
