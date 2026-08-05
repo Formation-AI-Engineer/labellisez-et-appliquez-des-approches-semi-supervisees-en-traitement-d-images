@@ -78,7 +78,7 @@
       prélever un test stratifié dans le jeu fort (ex. 30 % → 15 cancer + 14 normal),
       sauvegarder la liste des fichiers dans `data/processed/`. Reste ~67 images
       fortes pour l'entraînement : intervalles de confiance larges, à annoncer
-- [ ] Définir le jeu **fort d'entraînement** (le reste des images labellisées)
+- [x] Définir le jeu **fort d'entraînement** (le reste des images labellisées)
 - [ ] Définir le jeu **non labellisé** (`sans_label` dédupliqué, purgé des images
       identiques à des images fortes)
 - [ ] ⚠️ Écrire un contrôle automatique d'absence de recouvrement entre les trois
