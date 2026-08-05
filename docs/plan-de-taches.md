@@ -74,7 +74,7 @@
       §1.6) : **1322 images exploitables = 96 fortes (46 normal / 50 cancer) + 1226
       non labellisées**. Déduplication déjà appliquée (MD5, puis doublons visuels et
       copies retournées) ; ne jamais repartir du dossier brut
-- [ ] ⚠️ **Geler le jeu de test AVANT tout clustering et tout entraînement** :
+- [x] ⚠️ **Geler le jeu de test AVANT tout clustering et tout entraînement** :
       prélever un test stratifié dans le jeu fort (ex. 30 % → 15 cancer + 14 normal),
       sauvegarder la liste des fichiers dans `data/processed/`. Reste ~67 images
       fortes pour l'entraînement : intervalles de confiance larges, à annoncer
