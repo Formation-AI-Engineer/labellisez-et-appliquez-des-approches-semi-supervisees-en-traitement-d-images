@@ -87,7 +87,7 @@
 
 ## Étape 3 — Preprocessing et extraction de features (notebook 1, §3)
 
-- [ ] Pipeline de preprocessing : redimensionnement 224×224, conversion RGB si
+- [x] Pipeline de preprocessing : redimensionnement 224×224, conversion RGB si
       niveaux de gris, `ToTensor`, normalisation aux statistiques ImageNet
 - [ ] Charger un **ResNet pré-entraîné** (ResNet50) avec **toutes les couches gelées**
       (`requires_grad = False`, `model.eval()`, `torch.no_grad()`)
