@@ -95,7 +95,7 @@
       pour **toutes** les images, en batchs
 - [x] Tester au moins une variante d'extraction (autre couche, ou autre backbone type
       DenseNet/VGG) et comparer — la consigne demande plusieurs algorithmes testés
-- [ ] Sauvegarder les features (`.npy` ou `.parquet`) + l'index associé dans
+- [x] Sauvegarder les features (`.npy` ou `.parquet`) + l'index associé dans
       `data/processed/`, avec les métadonnées du modèle (nom, couche, preprocessing)
       pour la reproductibilité (DoD §1)
 - [ ] Noter le temps d'extraction par image / par batch → **entrée directe du
