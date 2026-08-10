@@ -93,7 +93,7 @@
       (`requires_grad = False`, `model.eval()`, `torch.no_grad()`)
 - [x] Extraire les embeddings (sortie avant la couche de classification, 2048-d)
       pour **toutes** les images, en batchs
-- [ ] Tester au moins une variante d'extraction (autre couche, ou autre backbone type
+- [x] Tester au moins une variante d'extraction (autre couche, ou autre backbone type
       DenseNet/VGG) et comparer — la consigne demande plusieurs algorithmes testés
 - [ ] Sauvegarder les features (`.npy` ou `.parquet`) + l'index associé dans
       `data/processed/`, avec les métadonnées du modèle (nom, couche, preprocessing)
