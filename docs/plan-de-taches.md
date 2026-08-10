@@ -91,7 +91,7 @@
       niveaux de gris, `ToTensor`, normalisation aux statistiques ImageNet
 - [x] Charger un **ResNet pré-entraîné** (ResNet50) avec **toutes les couches gelées**
       (`requires_grad = False`, `model.eval()`, `torch.no_grad()`)
-- [ ] Extraire les embeddings (sortie avant la couche de classification, 2048-d)
+- [x] Extraire les embeddings (sortie avant la couche de classification, 2048-d)
       pour **toutes** les images, en batchs
 - [ ] Tester au moins une variante d'extraction (autre couche, ou autre backbone type
       DenseNet/VGG) et comparer — la consigne demande plusieurs algorithmes testés
