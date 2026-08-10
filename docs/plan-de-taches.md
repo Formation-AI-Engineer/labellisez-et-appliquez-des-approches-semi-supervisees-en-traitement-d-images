@@ -89,7 +89,7 @@
 
 - [x] Pipeline de preprocessing : redimensionnement 224×224, conversion RGB si
       niveaux de gris, `ToTensor`, normalisation aux statistiques ImageNet
-- [ ] Charger un **ResNet pré-entraîné** (ResNet50) avec **toutes les couches gelées**
+- [x] Charger un **ResNet pré-entraîné** (ResNet50) avec **toutes les couches gelées**
       (`requires_grad = False`, `model.eval()`, `torch.no_grad()`)
 - [ ] Extraire les embeddings (sortie avant la couche de classification, 2048-d)
       pour **toutes** les images, en batchs
