@@ -98,7 +98,7 @@
 - [x] Sauvegarder les features (`.npy` ou `.parquet`) + l'index associé dans
       `data/processed/`, avec les métadonnées du modèle (nom, couche, preprocessing)
       pour la reproductibilité (DoD §1)
-- [ ] Noter le temps d'extraction par image / par batch → **entrée directe du
+- [x] Noter le temps d'extraction par image / par batch → **entrée directe du
       chiffrage du passage à l'échelle**
 
 ## Étape 4 — Analyse non supervisée et labellisation faible (notebook 1, §4-5)
