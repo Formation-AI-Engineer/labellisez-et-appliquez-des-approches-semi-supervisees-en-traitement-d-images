@@ -142,8 +142,16 @@
       trompeurs : ils ne sont pas séparés par du vide dans l'espace réel.
       ⚠️ La silhouette de DBSCAN n'est calculée que sur les images gardées — elle flatte
       d'autant plus qu'il en écarte
-- [ ] Calculer l'**ARI** de chaque clustering contre les labels forts, plus une
-      métrique interne (silhouette) — tableau comparatif
+- [x] Calculer l'**ARI** de chaque clustering contre les labels forts, plus une
+      métrique interne (silhouette) — tableau comparatif. Cinq lignes, toutes sur les
+      18 composantes pour que les silhouettes soient comparables : K-Means (ARI 0,528,
+      stabilité 0,989), **Ward (0,620 mais stabilité 0,871)**, liaison moyenne cosinus
+      (0,484 / 0,905), DBSCAN (0,211 / 0,666) et un **découpage au hasard** comme point
+      zéro (−0,013 / 0,000). Ajout d'une colonne **stabilité** (ARI entre la partition
+      complète et celle refaite sur 80 % des images, 10 tirages). Les trois méthodes à
+      k=2 s'accordent entre elles à 0,86–0,90 : **la division en deux est une propriété
+      des données, pas d'un algorithme**. ⚠️ L'ARI de DBSCAN vaut 0,211 en comptant le
+      bruit comme un groupe, 0,461 si on ne le juge que sur les 43 images qu'il accepte
 - [ ] Choisir la méthode de clustering retenue et **justifier** le choix par écrit
 - [ ] Aligner les numéros de clusters sur les classes (via les labels forts) et
       attribuer les **labels faibles** aux images non labellisées
