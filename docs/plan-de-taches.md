@@ -118,8 +118,12 @@
       60 % de la variance**, contre 161 qu'aurait exigées le seuil habituel de 90 %.
       Le plan 2D ne montre que 21,5 % de la variation — deux masses visibles, `cancer`
       plutôt à gauche et `normal` plutôt à droite, mais recouvrement au centre
-- [ ] **t-SNE** : projection 2D, colorée par label fort là où il existe
-      (titres, axes, légendes lisibles — critère du référentiel)
+- [x] **t-SNE** : projection 2D, colorée par label fort là où il existe
+      (titres, axes, légendes lisibles — critère du référentiel). Trois perplexités
+      (5, 30, 50) pour distinguer ce qui résiste au réglage de ce qui n'est qu'un effet
+      du réglage. ⚠️ **La structure dominante n'est pas « deux classes » mais une poignée
+      d'îlots** — un k=2 devra les regrouper, sans garantie qu'il le fasse suivant le
+      diagnostic. Certains îlots ne contiennent aucune image étiquetée
 - [ ] **K-Means** avec `k=2`, sur les features (et/ou après PCA) — comparer les deux
 - [ ] **DBSCAN** : recherche de `eps`/`min_samples`, gestion des points de bruit
 - [ ] Calculer l'**ARI** de chaque clustering contre les labels forts, plus une
