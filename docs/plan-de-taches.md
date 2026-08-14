@@ -133,7 +133,15 @@
       0,470 pour des groupes quasi identiques) : à ne comparer qu'à dimension égale.
       ARI 0,528, IC 95 % [0,29 ; 0,77] — large, car mesuré sur 67 images. Groupes
       déséquilibrés 537 / 756
-- [ ] **DBSCAN** : recherche de `eps`/`min_samples`, gestion des points de bruit
+- [x] **DBSCAN** : recherche de `eps`/`min_samples` (grille 4 × 5 sur les 18 composantes),
+      gestion des points de bruit. ⚠️ **Échec net et instructif** : la courbe des distances
+      à la n-ième voisine **n'a pas de coude**, donc `eps` n'a aucune valeur naturelle.
+      La grille ne produit que deux régimes — tout en bruit (jusqu'à 100 % écartées) ou un
+      seul groupe. Meilleur cas : ARI **0,211** avec 5 groupes et 27 % des images écartées,
+      contre 0,528 pour K-Means qui classe tout le monde. Les îlots du t-SNE étaient
+      trompeurs : ils ne sont pas séparés par du vide dans l'espace réel.
+      ⚠️ La silhouette de DBSCAN n'est calculée que sur les images gardées — elle flatte
+      d'autant plus qu'il en écarte
 - [ ] Calculer l'**ARI** de chaque clustering contre les labels forts, plus une
       métrique interne (silhouette) — tableau comparatif
 - [ ] Choisir la méthode de clustering retenue et **justifier** le choix par écrit
