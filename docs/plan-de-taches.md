@@ -169,13 +169,18 @@
       ce déséquilibre passera au notebook 2. Une **marge** est calculée par image
       (écart des distances aux deux centres) pour pouvoir écarter les étiquettes fragiles
 - [ ] ⚠️ Sauvegarder les labels faibles dans un fichier **distinct** des labels forts
-- [ ] Interpréter : que sépare réellement le clustering ? Croiser les clusters obtenus
-      avec les trois variables de contrôle mesurées au notebook 1 : **`intensite_std`**
-      (AUC 0,80 → un ARI correct pourrait n'être qu'un effet de fenêtrage),
-      **`debord_bas`** (AUC 0,69, indépendant du contraste → un ARI correct pourrait
-      tout autant n'être qu'un effet de protocole d'acquisition) et **`symetrie`**
-      (AUC 0,53, aveugle au coronal → à ne pas lire seule). Inspection visuelle de
-      quelques images par cluster
+- [x] Interpréter : que sépare réellement le clustering ? Croiser les clusters obtenus
+      avec les trois variables de contrôle mesurées au notebook 1. **RÉPONSE : le
+      regroupement sépare les coupes horizontales des vues de profil, pas les cerveaux
+      malades des cerveaux sains.** Mesuré sur les 1293 images (et non 67) :
+      `debord_bas` **0,752** avec les groupes — plus que son lien avec le diagnostic
+      (0,741) ; `symetrie` **0,696** alors qu'elle est muette sur le diagnostic (0,538),
+      et **0,736 à diagnostic fixé**, le chiffre le plus élevé du tableau ;
+      `intensite_std` seulement 0,631. L'inspection visuelle confirme : les images les
+      plus typiques du groupe « normal » sont des coupes horizontales dont cinq sur six
+      présentent une **masse claire bien visible**, celles du groupe « cancer » sont des
+      vues de profil cadrées large. ⚠️ Les 86,6 % d'accord s'expliquent par ce
+      confondant — à annoncer clairement dans la recommandation finale
 - [ ] Rédiger les conclusions du notebook 1 (qualité de la structure, limites,
       fichiers transmis au notebook 2)
 
