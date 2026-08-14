@@ -124,7 +124,15 @@
       du réglage. ⚠️ **La structure dominante n'est pas « deux classes » mais une poignée
       d'îlots** — un k=2 devra les regrouper, sans garantie qu'il le fasse suivant le
       diagnostic. Certains îlots ne contiennent aucune image étiquetée
-- [ ] **K-Means** avec `k=2`, sur les features (et/ou après PCA) — comparer les deux
+- [x] **K-Means** avec `k=2`, sur les features (et/ou après PCA) — comparer les deux.
+      **La PCA ne change rien** : ARI 0,528 identique à 2048 et à 18 dimensions, les deux
+      partitions s'accordent à 0,997 (0,972 même avec 2 composantes). L'espace standardisé
+      produit une partition différente (accord 0,366) et nettement moins bonne (ARI 0,295) —
+      second verdict indépendant contre la standardisation. Découpage stable sur 5 graines.
+      ⚠️ La **silhouette monte mécaniquement quand la dimension baisse** (0,110 → 0,184 →
+      0,470 pour des groupes quasi identiques) : à ne comparer qu'à dimension égale.
+      ARI 0,528, IC 95 % [0,29 ; 0,77] — large, car mesuré sur 67 images. Groupes
+      déséquilibrés 537 / 756
 - [ ] **DBSCAN** : recherche de `eps`/`min_samples`, gestion des points de bruit
 - [ ] Calculer l'**ARI** de chaque clustering contre les labels forts, plus une
       métrique interne (silhouette) — tableau comparatif
