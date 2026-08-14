@@ -112,8 +112,12 @@
       minuscule et la standardisation fait exploser leurs rares réveils (|z| jusqu'à 36,
       et 327 si le scaler est ajusté sur les 67 seules). En distance cosinus les trois
       espaces sont à égalité : l'information n'est pas détruite, elle est mal pondérée
-- [ ] **PCA** : courbe de variance expliquée, choix du nombre de composantes,
-      projection 2D
+- [x] **PCA** : courbe de variance expliquée, choix du nombre de composantes,
+      projection 2D. Nombre de composantes fixé par **analyse parallèle** (colonnes
+      mélangées → plancher de bruit, on coupe au premier décrochage) : **18 composantes,
+      60 % de la variance**, contre 161 qu'aurait exigées le seuil habituel de 90 %.
+      Le plan 2D ne montre que 21,5 % de la variation — deux masses visibles, `cancer`
+      plutôt à gauche et `normal` plutôt à droite, mais recouvrement au centre
 - [ ] **t-SNE** : projection 2D, colorée par label fort là où il existe
       (titres, axes, légendes lisibles — critère du référentiel)
 - [ ] **K-Means** avec `k=2`, sur les features (et/ou après PCA) — comparer les deux
