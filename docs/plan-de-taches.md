@@ -187,8 +187,13 @@
       présentent une **masse claire bien visible**, celles du groupe « cancer » sont des
       vues de profil cadrées large. ⚠️ Les 86,6 % d'accord s'expliquent par ce
       confondant — à annoncer clairement dans la recommandation finale
-- [ ] Rédiger les conclusions du notebook 1 (qualité de la structure, limites,
-      fichiers transmis au notebook 2)
+- [x] Rédiger les conclusions du notebook 1 (qualité de la structure, limites,
+      fichiers transmis au notebook 2) : synthèse des trois décisions prises sur mesure,
+      verdict sur ce que le regroupement sépare, cinq limites explicites (aucune vérité
+      sur les 1226, IC larges sur 67 images, rappel 80 %, déséquilibre 59 %,
+      généralisation douteuse), tableau des 7 fichiers transmis, et la question posée au
+      notebook 2 : **1293 étiquettes dont une sur sept est fausse valent-elles mieux que
+      67 étiquettes sûres ?**
 
 ## Étape 5 — Approche semi-supervisée (notebook 2)
 
