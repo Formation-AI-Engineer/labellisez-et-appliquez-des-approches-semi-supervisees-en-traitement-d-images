@@ -159,8 +159,15 @@
       étiquettes doivent être reproductibles — et surtout K-Means laisse **deux centres**
       qui permettent d'étiqueter une image nouvelle sans tout refaire. Le hiérarchique
       n'a pas de `predict` : à 4 M d'images sa matrice de distances pèserait 29 To
-- [ ] Aligner les numéros de clusters sur les classes (via les labels forts) et
-      attribuer les **labels faibles** aux images non labellisées
+- [x] Aligner les numéros de clusters sur les classes (via les labels forts) et
+      attribuer les **labels faibles** aux images non labellisées. Alignement sans
+      ambiguïté (un groupe à **93 % de cancers**, l'autre à 19 %). Sur les 67 images de
+      contrôle : **86,6 % d'accord**, mais ⚠️ **rappel de 80 % seulement** — 7 cancers
+      sur 35 étiquetés « normal », soit l'erreur la plus coûteuse. Extrapolé : de l'ordre
+      d'une centaine de cancers mal étiquetés parmi les 1226. Répartition obtenue
+      **726 cancer / 500 normal (59 %)** contre 52 % chez les images du radiologue —
+      ce déséquilibre passera au notebook 2. Une **marge** est calculée par image
+      (écart des distances aux deux centres) pour pouvoir écarter les étiquettes fragiles
 - [ ] ⚠️ Sauvegarder les labels faibles dans un fichier **distinct** des labels forts
 - [ ] Interpréter : que sépare réellement le clustering ? Croiser les clusters obtenus
       avec les trois variables de contrôle mesurées au notebook 1 : **`intensite_std`**
