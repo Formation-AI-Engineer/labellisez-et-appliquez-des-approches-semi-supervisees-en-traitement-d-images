@@ -103,7 +103,15 @@
 
 ## Étape 4 — Analyse non supervisée et labellisation faible (notebook 1, §4-5)
 
-- [ ] Standardiser les features (`StandardScaler`, fit sur le train uniquement)
+- [x] ~~Standardiser les features (`StandardScaler`, fit sur le train uniquement)~~
+      → remplacé par **mise des vecteurs à même longueur** (`normalize`), après mesure.
+      La sonde k-NN sur les 67 images étiquetées, en distance euclidienne — la seule que
+      K-Means sache lire — donne **F1 0,883 à même longueur, 0,841 bruts, et 0,636
+      standardisés**, soit *sous* le classifieur constant (0,686). Cause : 44,8 % des
+      coordonnées valent zéro, donc les détecteurs rarement actifs ont un écart-type
+      minuscule et la standardisation fait exploser leurs rares réveils (|z| jusqu'à 36,
+      et 327 si le scaler est ajusté sur les 67 seules). En distance cosinus les trois
+      espaces sont à égalité : l'information n'est pas détruite, elle est mal pondérée
 - [ ] **PCA** : courbe de variance expliquée, choix du nombre de composantes,
       projection 2D
 - [ ] **t-SNE** : projection 2D, colorée par label fort là où il existe
