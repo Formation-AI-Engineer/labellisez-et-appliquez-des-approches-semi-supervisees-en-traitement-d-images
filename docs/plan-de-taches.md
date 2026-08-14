@@ -152,7 +152,13 @@
       k=2 s'accordent entre elles à 0,86–0,90 : **la division en deux est une propriété
       des données, pas d'un algorithme**. ⚠️ L'ARI de DBSCAN vaut 0,211 en comptant le
       bruit comme un groupe, 0,461 si on ne le juge que sur les 43 images qu'il accepte
-- [ ] Choisir la méthode de clustering retenue et **justifier** le choix par écrit
+- [x] Choisir la méthode de clustering retenue et **justifier** le choix par écrit :
+      **K-Means sur les 18 composantes**, bien que Ward ait le meilleur ARI. Quatre
+      critères : l'ARI ne départage pas (intervalles chevauchants), la silhouette non
+      plus (0,178–0,184), la **stabilité** oui (0,989 contre 0,871) — décisif car les
+      étiquettes doivent être reproductibles — et surtout K-Means laisse **deux centres**
+      qui permettent d'étiqueter une image nouvelle sans tout refaire. Le hiérarchique
+      n'a pas de `predict` : à 4 M d'images sa matrice de distances pèserait 29 To
 - [ ] Aligner les numéros de clusters sur les classes (via les labels forts) et
       attribuer les **labels faibles** aux images non labellisées
 - [ ] ⚠️ Sauvegarder les labels faibles dans un fichier **distinct** des labels forts
