@@ -168,7 +168,13 @@
       **726 cancer / 500 normal (59 %)** contre 52 % chez les images du radiologue —
       ce déséquilibre passera au notebook 2. Une **marge** est calculée par image
       (écart des distances aux deux centres) pour pouvoir écarter les étiquettes fragiles
-- [ ] ⚠️ Sauvegarder les labels faibles dans un fichier **distinct** des labels forts
+- [x] ⚠️ Sauvegarder les labels faibles dans un fichier **distinct** des labels forts :
+      `labels_faibles.parquet` (1293 lignes — chemin, md5, jeu, groupe, label_faible,
+      marge ; **aucune colonne de diagnostic**) et `labels_faibles_meta.json` (méthode,
+      espace, composantes, graine, groupe « cancer », **coordonnées des deux centres**,
+      et l'avertissement sur le protocole qui voyage avec les données). Quatre assertions
+      garantissent : pas de diagnostic dans le fichier, pas d'image de test, le bon
+      compte, aucune empreinte en double
 - [x] Interpréter : que sépare réellement le clustering ? Croiser les clusters obtenus
       avec les trois variables de contrôle mesurées au notebook 1. **RÉPONSE : le
       regroupement sépare les coupes horizontales des vues de profil, pas les cerveaux
