@@ -205,29 +205,41 @@
 > s'appelle « **appliquez** des approches semi-supervisées » — et c'est celle où
 > il reste le plus de budget-temps à préserver.
 
-- [ ] Recharger les jeux préparés + revérifier les effectifs, l'équilibre et
+- [x] Recharger les jeux préparés + revérifier les effectifs, l'équilibre et
       l'absence de recouvrement (assertions rejouées)
-- [ ] Définir le **modèle CNN** et la boucle d'entraînement/évaluation réutilisables
+- [x] Définir le **modèle CNN** et la boucle d'entraînement/évaluation réutilisables
       (mêmes hyperparamètres pour les deux protocoles : seule la donnée change)
-- [ ] Choisir et **justifier les métriques** : recall prioritaire (le faux négatif —
+- [x] Choisir et **justifier les métriques** : recall prioritaire (le faux négatif —
       tumeur ratée — est l'erreur la plus grave), F1 en synthèse, matrice de confusion ;
       expliquer pourquoi l'accuracy seule ne suffit pas
-- [ ] **Baseline supervisée** : entraînement sur le jeu fort seul → évaluation sur le
+- [x] **Baseline supervisée** : entraînement sur le jeu fort seul → évaluation sur le
       test gelé
-- [ ] **Semi-supervisé étape A** : entraînement sur le jeu faiblement labellisé
+- [x] **Semi-supervisé étape A** : entraînement sur le jeu faiblement labellisé
       → évaluation intermédiaire sur le test gelé
-- [ ] **Semi-supervisé étape B** : poursuite de l'entraînement du **même** modèle sur
+- [x] **Semi-supervisé étape B** : poursuite de l'entraînement du **même** modèle sur
       le jeu fortement labellisé → évaluation finale
-- [ ] ⚠️ Vérifier que le test gelé n'a été vu par **aucun** des deux protocoles
-- [ ] **Une seule** variante côté modèle : gel total vs gel partiel du ResNet.
-      L'exigence « tester plusieurs algorithmes » est déjà largement tenue côté
-      clustering (5 méthodes comparées à l'étape 4) — ici, le minimum suffit
-- [ ] Comparaison chiffrée : tableau recall / F1 / accuracy par protocole, matrices
+- [x] ⚠️ Vérifier que le test gelé n'a été vu par **aucun** des deux protocoles
+- [x] **Une seule** variante côté modèle : second extracteur (DenseNet201),
+      dont les vecteurs étaient déjà sur disque — le gel partiel aurait imposé un
+      entraînement de bout en bout sans apporter davantage. ⚠️ **Cette variante a
+      invalidé un résultat** : le modèle entraîné sur les seules étiquettes faibles
+      passe de 0,889 à **0,765** de F1 et son rappel de 0,800 à **0,620** quand on
+      change de réseau. Les étiquettes du regroupement avaient été fabriquées dans
+      l'espace du ResNet50 — les réapprendre avec lui était en partie circulaire
+- [x] Comparaison chiffrée : tableau recall / F1 / accuracy par protocole, matrices
       de confusion côte à côte, courbes d'apprentissage
-- [ ] Lecture métier : le semi-supervisé apporte-t-il un gain ? Sous quelles
+- [x] Lecture métier : le semi-supervisé apporte-t-il un gain ? Sous quelles
       conditions (qualité des labels faibles, volume, équilibre) ?
-- [ ] Rédiger les conclusions et recommandations du notebook 2
+- [x] Rédiger les conclusions et recommandations du notebook 2
 
+
+> **Résultat de l'étape** : le semi-supervisé n'apporte **pas de gain démontrable**
+> — F1 0,906 → 0,929, soit **une seule image de test sur 29**, intervalle de
+> confiance [0,000 ; +0,115] qui touche zéro, et **rappel inchangé** (2 cancers
+> manqués sur 15 dans les deux cas). Verdict confirmé sur les deux extracteurs
+> (+0,022 et +0,017). Le seul apport réel est une **régularisation** : le supervisé
+> surapprend ses 67 images (F1 culmine à 0,933 puis retombe à 0,897), le
+> semi-supervisé reste stable.
 ## Étape 6 — Chiffrage du passage à l'échelle
 
 > L'essentiel est **déjà chiffré dans le notebook 1, §3.6** — sur un banc de mesure
