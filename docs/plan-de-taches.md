@@ -197,6 +197,14 @@
 
 ## Étape 5 — Approche semi-supervisée (notebook 2)
 
+> ⛔ **Périmètre gelé : ces 11 items, et rien de plus.** Le protocole est imposé
+> par la consigne (faible → puis fort → comparer au supervisé seul) : il n'y a
+> aucun choix méthodologique à instruire ici, contrairement au notebook 1. Toute
+> idée d'approfondissement qui surgit en route se note en fin de fichier au lieu
+> de s'exécuter. C'est l'étape que la consigne évalue en priorité — le projet
+> s'appelle « **appliquez** des approches semi-supervisées » — et c'est celle où
+> il reste le plus de budget-temps à préserver.
+
 - [ ] Recharger les jeux préparés + revérifier les effectifs, l'équilibre et
       l'absence de recouvrement (assertions rejouées)
 - [ ] Définir le **modèle CNN** et la boucle d'entraînement/évaluation réutilisables
@@ -211,28 +219,42 @@
 - [ ] **Semi-supervisé étape B** : poursuite de l'entraînement du **même** modèle sur
       le jeu fortement labellisé → évaluation finale
 - [ ] ⚠️ Vérifier que le test gelé n'a été vu par **aucun** des deux protocoles
-- [ ] Tester une variante côté modèle (ResNet fine-tunée vs petit CNN dédié, ou
-      gel partiel vs total) pour satisfaire l'exigence « plusieurs algorithmes »
+- [ ] **Une seule** variante côté modèle : gel total vs gel partiel du ResNet.
+      L'exigence « tester plusieurs algorithmes » est déjà largement tenue côté
+      clustering (5 méthodes comparées à l'étape 4) — ici, le minimum suffit
 - [ ] Comparaison chiffrée : tableau recall / F1 / accuracy par protocole, matrices
       de confusion côte à côte, courbes d'apprentissage
 - [ ] Lecture métier : le semi-supervisé apporte-t-il un gain ? Sous quelles
       conditions (qualité des labels faibles, volume, équilibre) ?
 - [ ] Rédiger les conclusions et recommandations du notebook 2
 
-## Étape 6 — Chiffrage du passage à l'échelle (docs)
+## Étape 6 — Chiffrage du passage à l'échelle
 
-- [ ] Créer `docs/passage-a-echelle.md`
-- [ ] Mesurer le débit réel du pipeline d'inférence (images/seconde sur le matériel
-      utilisé) et extrapoler à **4 M d'images** → heures GPU nécessaires
-- [ ] Chiffrer le coût cloud : instances à la demande vs **spot/préemptibles**,
-      traitement par batch, stockage et transfert des données
-- [ ] Comparer au budget : **5 000 € pour 4 M d'images = 0,125 centime par image**
-      (référence actuelle : 300 € pour ce dataset)
-- [ ] Prévoir la part du budget pour le **contrôle qualité humain par échantillonnage**
-- [ ] Traiter les cas ambigus : seuil de confiance → revue radiologue ; monitoring
-      de dérive
+> L'essentiel est **déjà chiffré dans le notebook 1, §3.6** — sur un banc de mesure
+> réel, pas sur des estimations. Pas de document séparé à créer : la consigne veut
+> ces recommandations **dans le support de présentation**, ce qui reste à faire se
+> fera donc directement en slides (étape 7).
+
+- [x] Mesurer le débit réel du pipeline d'inférence et extrapoler à **4 M d'images**
+      → **104,7 ms/image mesurées** sur ce processeur (i7-1165G7, sans carte
+      graphique), soit **116 h** pour 4 M ; **2,2 h** sous hypothèse GPU à 500 img/s,
+      hypothèse explicitement étiquetée comme telle et non mesurée
+- [x] Chiffrer le coût du calcul et le stockage → **~1 € de location GPU, 0,02 % du
+      budget** ; vecteurs = **31 Gio en float32** → ne tient pas en mémoire, le
+      clustering devra être incrémental (MiniBatchKMeans) ou précédé d'une réduction
+- [x] Comparer au budget : **5 000 € / 4 M = 0,125 centime par image**
+- [x] ⚠️ Chiffrer l'**alternative humaine**, qui est le vrai verdict : à 4 s/image et
+      100 €/h, **444 000 € et 2,8 années-homme — 89 fois l'enveloppe** ; 22 fois même
+      à 1 s/image. Les 5 000 € achètent **0,045 s de radiologue par image** : la
+      question n'est pas le matériel, c'est de savoir si on peut se passer presque
+      entièrement de lecture humaine
+- [ ] Part du budget pour le **contrôle qualité humain par échantillonnage** —
+      à dimensionner à partir des 0,045 s/image disponibles
+- [ ] Cas ambigus : seuil sur la **marge** déjà calculée par image (étape 4) →
+      revue radiologue ; monitoring de dérive
 - [ ] Conclure : faisable ou non, et **sous quelles conditions** (réponse attendue
-      par Clara)
+      par Clara). ⚠️ La réponse devra intégrer le constat du §5.6 — le regroupement
+      sépare le protocole d'acquisition, pas la pathologie
 
 ## Étape 7 — Support de présentation (livrable 3)
 
@@ -250,6 +272,12 @@
 - [ ] Anticiper les objections de « Clara » : pourquoi k=2 ? pourquoi ce backbone ?
       ARI faible, et alors ? comment garantis-tu l'absence de fuite ? pourquoi le
       recall ? le semi-supervisé vaut-il le coup ?
+- [ ] ⚠️ **Préparer la défense de la non-standardisation.** La consigne donne
+      « avoir un tableau de features standardisé » en **prérequis** de son étape 3,
+      et l'évaluateur joue Clara avec sa propre consigne en main. Trois chiffres à
+      avoir sous la main : F1 **0,883** à même longueur contre **0,636** standardisé,
+      soit *sous* le classifieur constant (0,686) ; cause = 44,8 % de coordonnées
+      nulles ; second verdict indépendant côté K-Means (ARI 0,528 contre 0,295)
 - [ ] Fiche d'autoévaluation complétée avant la session mentor
 - [ ] Répétition à blanc
 
@@ -273,3 +301,14 @@
 - [ ] `livrables/Camara_Lamine_2_Notebook_072026.ipynb` — approche semi-supervisée
 - [ ] `livrables/Camara_Lamine_3_Support_072026.pdf` — 15 slides max
 - [ ] Zip `Titre_du_projet_Camara_Lamine` déposé sur la plateforme
+
+## Idées d'approfondissement — à NE PAS exécuter
+
+> Enveloppe du projet : **40 h, cours compris**. Le notebook 1 a couvert trois des
+> quatre étapes de la consigne avec 39 tâches et 112 cellules ; le semi-supervisé,
+> qui donne son titre au projet, n'est pas commencé. Toute idée qui surgit d'ici la
+> fin se **note ici** et ne s'exécute pas. Elles se disent très bien à l'oral en
+> soutenance, sous la forme « voilà ce que je ferais avec plus de temps » — ce qui
+> vaut souvent mieux, en discussion, qu'une section de notebook de plus.
+
+- (à remplir en cours de route)
