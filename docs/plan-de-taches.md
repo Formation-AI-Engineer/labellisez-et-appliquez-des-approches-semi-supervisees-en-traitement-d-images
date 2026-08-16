@@ -271,16 +271,20 @@
 
 ## Étape 7 — Support de présentation (livrable 3)
 
-- [x] Trame des slides : **14 diapositives** (titre + 13), cadrage validé — le résultat
-      négatif est posé comme thèse dès la slide 1, pas gardé pour la fin
+- [x] Trame des slides : **15 diapositives** (limite atteinte, pas dépassée), cadrage
+      validé — le résultat négatif est posé comme thèse dès la slide 3, pas gardé
+      pour la fin. **Template repris du projet 9** (marine / ambre, Calibri, barre
+      latérale, footer paginé), avec notes d'orateur minutées sur chaque slide
 - [x] Figures dans `assets/` : 7 extraites des notebooks + 3 créées pour le support
-      (choix de l'espace, résultats des protocoles, artefact DenseNet), palette
-      validée pour le daltonisme
+      (choix de l'espace, résultats des protocoles, artefact DenseNet). Palette
+      accordée au template et validée pour le daltonisme — le marine du template
+      (#0F2F52) étant trop sombre pour une série, #1F5C99 le remplace
 - [x] Rédiger les slides — script reproductible `scripts/construire_support.py`,
       à relancer après toute évolution des chiffres
 - [ ] ⚠️ **Relecture visuelle à faire par moi** : aucun rendu PowerPoint n'est
       installé sur cette machine, seule la géométrie a pu être vérifiée par calcul.
-      Ouvrir le fichier et contrôler les débordements de texte
+      Ouvrir le fichier et contrôler les débordements de texte, en particulier les
+      cartes grises des slides 8, 9, 11 et 12
 - [ ] ⚠️ **Export PDF à faire depuis PowerPoint ou Google Slides** — aucun
       convertisseur disponible ici. Livrable actuel :
       `livrables/Camara_Lamine_3_Support_072026.pptx` (la consigne accepte .pdf ou .ppt)
@@ -318,7 +322,7 @@
 - [ ] `livrables/Camara_Lamine_1_Notebook_072026.ipynb` — features + preprocessing +
       non-supervisé + clustering
 - [ ] `livrables/Camara_Lamine_2_Notebook_072026.ipynb` — approche semi-supervisée
-- [ ] `livrables/Camara_Lamine_3_Support_072026.pptx` ou `.pdf` — **14 slides**, sous la limite de 15
+- [ ] `livrables/Camara_Lamine_3_Support_072026.pptx` ou `.pdf` — **15 slides**, la limite exacte
 - [ ] Zip `Titre_du_projet_Camara_Lamine` déposé sur la plateforme
 
 ## Idées d'approfondissement — à NE PAS exécuter

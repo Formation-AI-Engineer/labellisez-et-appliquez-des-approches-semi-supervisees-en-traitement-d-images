@@ -20,10 +20,14 @@ from matplotlib.ticker import FuncFormatter
 RACINE = Path(__file__).resolve().parent.parent
 ASSETS = RACINE / "assets"
 
-# Palette validée pour le daltonisme (contrôle : validate_palette.js, mode clair).
-BLEU, ORANGE = "#2a78d6", "#eb6834"
-ENCRE, SECONDAIRE, MUET = "#0b0b0b", "#52514e", "#898781"
-GRILLE, SURFACE = "#e1e0d9", "#fcfcfb"
+# Palette accordée au template des soutenances précédentes (marine / ambre).
+# Le marine du template (#0F2F52) est trop sombre pour une série — il échoue la bande
+# de clarté et lit comme du gris ; #1F5C99 le remplace et passe tous les contrôles.
+# Ambre est sous 3:1 de contraste : la règle de relief impose les étiquettes chiffrées
+# portées par chaque barre.
+BLEU, ORANGE = "#1f5c99", "#f59e0b"
+ENCRE, SECONDAIRE, MUET = "#1f2937", "#4b5563", "#9ca3af"
+GRILLE, SURFACE = "#e5e7eb", "#ffffff"
 
 # (cellule, sortie) -> nom de fichier. Les indices suivent les notebooks exécutés.
 EXTRAITS = {
@@ -40,7 +44,10 @@ EXTRAITS = {
     },
 }
 
+# Calibri (police du template) n'est pas installée ; Liberation Sans est la plus
+# proche disponible et s'accorde mieux que la DejaVu par défaut.
 plt.rcParams.update({
+    "font.family": "Liberation Sans",
     "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "font.size": 12,
     "text.color": ENCRE, "axes.labelcolor": SECONDAIRE, "xtick.color": MUET,
     "ytick.color": SECONDAIRE, "axes.edgecolor": GRILLE, "savefig.facecolor": SURFACE,
