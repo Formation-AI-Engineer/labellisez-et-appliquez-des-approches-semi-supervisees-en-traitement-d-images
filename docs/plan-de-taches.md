@@ -260,23 +260,30 @@
       à 1 s/image. Les 5 000 € achètent **0,045 s de radiologue par image** : la
       question n'est pas le matériel, c'est de savoir si on peut se passer presque
       entièrement de lecture humaine
-- [ ] Part du budget pour le **contrôle qualité humain par échantillonnage** —
-      à dimensionner à partir des 0,045 s/image disponibles
-- [ ] Cas ambigus : seuil sur la **marge** déjà calculée par image (étape 4) →
-      revue radiologue ; monitoring de dérive
-- [ ] Conclure : faisable ou non, et **sous quelles conditions** (réponse attendue
-      par Clara). ⚠️ La réponse devra intégrer le constat du §5.6 — le regroupement
-      sépare le protocole d'acquisition, pas la pathologie
+- [x] Part du budget pour le **contrôle qualité humain par échantillonnage** —
+      traité en slide 12, dimensionné sur les 0,045 s/image disponibles
+- [x] Cas ambigus : seuil sur la **marge** déjà calculée par image (étape 4) →
+      revue radiologue — slide 12
+- [x] Conclure : faisable ou non, et **sous quelles conditions** — slides 11 et 12.
+      **Réponse : ne pas lancer maintenant**, non pour une raison budgétaire (le calcul
+      coûte ~1 €, soit 0,02 % de l'enveloppe) mais parce qu'on ignore ce que le modèle
+      reconnaît. La relecture humaine, elle, coûterait 444 000 €, soit 89 fois le budget
 
 ## Étape 7 — Support de présentation (livrable 3)
 
-- [ ] Trame des slides (15 max) : contexte → données → méthode → résultats →
-      recommandation → passage à l'échelle
-- [ ] Exporter les figures clés vers `assets/` (t-SNE des clusters, matrices de
-      confusion, tableau comparatif des métriques)
-- [ ] Rédiger les slides
-- [ ] Relecture : lisibilité des graphiques, justification de chaque choix méthodo
-- [ ] Export PDF → `livrables/Camara_Lamine_3_Support_072026.pdf`
+- [x] Trame des slides : **14 diapositives** (titre + 13), cadrage validé — le résultat
+      négatif est posé comme thèse dès la slide 1, pas gardé pour la fin
+- [x] Figures dans `assets/` : 7 extraites des notebooks + 3 créées pour le support
+      (choix de l'espace, résultats des protocoles, artefact DenseNet), palette
+      validée pour le daltonisme
+- [x] Rédiger les slides — script reproductible `scripts/construire_support.py`,
+      à relancer après toute évolution des chiffres
+- [ ] ⚠️ **Relecture visuelle à faire par moi** : aucun rendu PowerPoint n'est
+      installé sur cette machine, seule la géométrie a pu être vérifiée par calcul.
+      Ouvrir le fichier et contrôler les débordements de texte
+- [ ] ⚠️ **Export PDF à faire depuis PowerPoint ou Google Slides** — aucun
+      convertisseur disponible ici. Livrable actuel :
+      `livrables/Camara_Lamine_3_Support_072026.pptx` (la consigne accepte .pdf ou .ppt)
 
 ## Étape 8 — Soutenance
 
@@ -311,7 +318,7 @@
 - [ ] `livrables/Camara_Lamine_1_Notebook_072026.ipynb` — features + preprocessing +
       non-supervisé + clustering
 - [ ] `livrables/Camara_Lamine_2_Notebook_072026.ipynb` — approche semi-supervisée
-- [ ] `livrables/Camara_Lamine_3_Support_072026.pdf` — 15 slides max
+- [ ] `livrables/Camara_Lamine_3_Support_072026.pptx` ou `.pdf` — **14 slides**, sous la limite de 15
 - [ ] Zip `Titre_du_projet_Camara_Lamine` déposé sur la plateforme
 
 ## Idées d'approfondissement — à NE PAS exécuter
