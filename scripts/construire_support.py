@@ -128,9 +128,9 @@ text(s, 0.80, 1.20, 11.5, 0.40,
 text(s, 0.80, 1.90, 11.7, 2.20,
      [[("Labelliser 4 millions d'IRM", 52, True, WHITE)],
       [("sans radiologue : est-ce possible ?", 52, True, WHITE)]])
-text(s, 0.80, 4.40, 11.0, 0.60,
-     [[("BrainScanAI — exploration, regroupement automatique et apprentissage "
-        "semi-supervisé", 22, False, WHITE)]])
+text(s, 0.80, 4.40, 11.9, 0.60,
+     [[("BrainScanAI — regroupement automatique et apprentissage semi-supervisé",
+        22, False, WHITE)]])
 text(s, 0.80, 5.05, 11.5, 0.40,
      [[("1 322 IRM  •  96 étiquettes expertes  •  budget 5 000 € pour 4 M d'images",
         16, False, AMBER)]])
@@ -180,7 +180,7 @@ text(s, 0.90, 4.95, 6.0, 1.8,
         "deux façons de photographier les patients.", 14.5, True, ROUGE)]])
 carte(s, "En trois chiffres", [], h=4.80)
 stat_rows(s, 7.80, 2.85, [
-    ("0", "gain sur le rappel : 2 cancers manqués sur 15, avec ou sans la masse d'images"),
+    ("0", "gain sur le recall : 2 cancers manqués sur 15, avec ou sans la masse d'images"),
     ("0,752", "lien du cadrage avec les groupes — plus fort que celui du diagnostic (0,741)"),
     ("444 k€", "coût d'une relecture humaine des 4 M d'images, soit 89 fois le budget"),
 ], num_w=1.9, lab_w=2.9, step=1.25)
@@ -198,7 +198,8 @@ stat_rows(s, 0.90, 2.20, [
 carte(s, "Ce que la notice ne disait pas", [
     "1 506 fichiers et non 1 500.",
     "Toutes stockées en couleur, alors que 1 496 sont en niveaux de gris.",
-    "10 images portent des filigranes et des bandeaux de texte incrustés.",
+    "10 images portent de la couleur ajoutée, dont 2 un bandeau de texte incrusté ; "
+    "les autres se limitent à de fines bordures colorées.",
     "Ces marquages sont des repères de console : le jeu a été agrégé depuis "
     "plusieurs sources.",
     "16 images à très faible contraste, toutes lisibles — conservées, aucun filtre.",
@@ -225,7 +226,7 @@ s = content_slide("01  •  CONTEXTE", "47 images fuyaient d'un jeu à l'autre",
 stat_rows(s, 0.90, 2.25, [
     ("31", "images étiquetées recopiées dans le dossier « sans label »"),
     ("16", "de plus, dont 11 par simple retournement horizontal"),
-    ("184", "images retirées au total après déduplication complète"),
+    ("184", "images retirées au total : 65 doublons internes, 31 fuites exactes, 88 quasi-doublons"),
 ], num_w=1.5, lab_w=4.5, step=1.15)
 text(s, 0.90, 5.85, 6.2, 1.0,
      [[("Une image et son miroir sont deux fichiers différents, mais un réseau de "
@@ -246,7 +247,7 @@ etapes = [
     ("1  Préparation", "redimensionnement 224 × 224, normalisation ImageNet"),
     ("2  Extraction", "ResNet50 pré-entraîné, toutes couches gelées → 2 048 mesures par image"),
     ("3  Réduction", "PCA à 18 composantes, nombre fixé par analyse parallèle (60 % de variance)"),
-    ("4  Regroupement", "K-Means à 2 groupes, retenu sur sa stabilité (0,989) et ses deux centres"),
+    ("4  Regroupement", "K-Means à 2 groupes, retenu sur sa stabilité au rejeu (0,989)"),
     ("5  Étiquetage faible", "1 226 étiquettes attribuées, avec une marge de confiance par image"),
 ]
 for i, (titre_etape, detail) in enumerate(etapes):
@@ -254,8 +255,10 @@ for i, (titre_etape, detail) in enumerate(etapes):
     text(s, 0.90, y, 3.0, 0.40, [[(titre_etape, 17, True, AMBER)]])
     text(s, 3.95, y + 0.04, 8.6, 0.50, [[(detail, 15, False, INK)]])
 text(s, 0.90, 6.50, 11.5, 0.50,
-     [[("Cinq méthodes de regroupement comparées : K-Means, DBSCAN, Ward, liaison "
-        "moyenne cosinus, et un découpage au hasard comme point zéro.", 13.5, False, INK)]])
+     [[("Cinq méthodes comparées : K-Means, DBSCAN, Ward, liaison moyenne cosinus, et "
+        "un découpage au hasard comme point zéro. Ward obtient un meilleur ARI "
+        "(0,620 contre 0,528) mais ne tient pas au rejeu (0,871) : c'est la stabilité "
+        "qui a tranché.", 13.5, False, INK)]])
 
 # ============================================================ 8. CHOIX DE L'ESPACE
 s = content_slide("02  •  MÉTHODE", "Un prérequis de la consigne, mesuré puis écarté",
@@ -277,17 +280,23 @@ carte(s, "Décider sur mesure", [
 # ============================================================ 9. CE QUE ÇA SÉPARE
 s = content_slide("03  •  LE CONSTAT",
                   "Le regroupement sépare le cadrage, pas la pathologie",
-                  "1 min 30 — Mesuré sur 1 293 images, pas sur 67. C'est ce croisement "
-                  "qui transforme une intuition visuelle en constat chiffré.")
-figure(s, "clusters_vs_controle.png", 0.70, 2.05, 7.6, 3.3)
-text(s, 0.90, 5.55, 7.2, 1.4,
+                  "1 min 30 — Le lien avec les groupes est mesuré sur les 1 293 "
+                  "images, celui avec le diagnostic sur les 67 étiquetées : c'est tout "
+                  "ce dont on dispose. La mesure est une AUC symétrisée — 0,5 signifie "
+                  "aucun lien, 1 un lien parfait.")
+figure(s, "clusters_vs_controle.png", 0.70, 2.45, 7.6, 3.3)
+text(s, 0.90, 4.85, 7.2, 1.4,
      [[("Le lien du cadrage avec les groupes (0,752) dépasse son lien avec le diagnostic "
         "(0,741). L'orientation de la coupe atteint 0,696 alors qu'elle est muette sur "
-        "le diagnostic (0,538).", 13.5, False, INK)]])
+        "le diagnostic (0,538).", 13.5, False, INK)],
+      [("Mesure : AUC symétrisée, 0,5 = aucun lien. Côté groupes sur les 1 293 images, "
+        "côté diagnostic sur les 67 étiquetées.", 12, False, ROUGE)]])
 carte(s, "Conséquence directe", [
-    "Les 86,6 % d'accord avec le radiologue s'expliquent en grande partie par la "
+    "Les 86,6 % d'accuracy face au radiologue s'expliquent en grande partie par la "
     "coïncidence entre source et diagnostic.",
     "Pas par une détection de tumeurs.",
+    "Et cette accuracy masque l'erreur qui compte : le recall des étiquettes du "
+    "regroupement n'est que de 80 %, soit 7 cancers sur 35 classés « normal ».",
     "Sur des images d'un autre hôpital, où le protocole ne coïnciderait plus avec le "
     "diagnostic, les scores s'effondreraient sans prévenir.",
 ], x=8.55, y=2.10, w=4.05, h=4.4, size=13)
@@ -320,15 +329,15 @@ carte(s, "Garanties d'évaluation", [
 
 # ============================================================ 11. RÉSULTATS
 s = content_slide("04  •  RÉSULTATS", "Aucun gain démontrable sur ce qui compte",
-                  "1 min 30 — Le F1 monte, mais d'une seule image. Le rappel ne bouge "
-                  "pas. En médical, c'est le rappel qui décide.")
+                  "1 min 30 — Le F1 monte, mais d'une seule image. Le recall ne bouge "
+                  "pas. En médical, c'est le recall qui décide.")
 figure(s, "resultats_protocoles.png", 0.70, 2.00, 7.7, 3.75)
 text(s, 0.90, 5.95, 7.3, 1.1,
      [[("Le F1 passe de 0,906 à 0,929, mais les deux modèles ne se contredisent que sur "
         "une seule image de test, et l'intervalle de confiance touche zéro.",
         13.5, False, INK)]])
 carte(s, "Ce qu'il faut retenir", [
-    "Rappel identique : 2 cancers manqués sur 15, partout.",
+    "Recall identique : 2 cancers manqués sur 15, partout.",
     "En contexte médical, le faux négatif est l'erreur la plus coûteuse.",
     "La masse de 1 226 images ne l'a pas réduite d'une unité.",
     "Apport réel mais modeste : le supervisé surapprend ses 67 images "
@@ -349,14 +358,16 @@ carte(s, "Pourquoi c'était trompeur", [
     "du ResNet50.",
     "Les réapprendre avec ce même réseau revenait à redécouvrir un découpage "
     "qu'on avait soi-même tracé.",
-    "Le DenseNet201, indépendant, montre ce qu'elles valent réellement : le rappel "
+    "Le DenseNet201, indépendant, montre ce qu'elles valent réellement : le recall "
     "tombe à 0,620.",
     "Plus d'un cancer sur trois passe à travers.",
-], x=8.65, y=2.10, w=3.95, h=4.4, size=12.5)
+    "Le verdict principal tient, lui : +0,017 de F1 contre +0,022, même recall "
+    "de 0,867.",
+], x=8.65, y=2.10, w=3.95, h=4.7, size=12.5)
 
 # ============================================================ 13. PASSAGE À L'ÉCHELLE
 s = content_slide("05  •  DÉCISION",
-                  "Le calcul ne coûte rien. La relecture humaine est hors budget.",
+                  "Le calcul ne coûte rien, la relecture humaine si",
                   "1 min 30 — Débit mesuré sur un banc réel, pas estimé. La question "
                   "n'est pas le matériel : c'est de savoir si on peut se passer de "
                   "lecture humaine.")
@@ -387,15 +398,15 @@ conditions = [
     "sur les 0,045 seconde par image.",
     "Router les cas incertains vers un radiologue, via la marge déjà calculée pour "
     "chaque image.",
-    "Ne jamais présenter le rappel seul : répondre « cancer » partout donne un rappel "
+    "Ne jamais présenter le recall seul : répondre « cancer » partout donne un recall "
     "parfait pour un F1 de 0,682.",
 ]
 for i, condition in enumerate(conditions):
     y = 2.20 + i * 0.78
     text(s, 0.90, y, 0.5, 0.40, [[(str(i + 1), 20, True, AMBER)]])
     text(s, 1.50, y + 0.04, 11.0, 0.65, [[(condition, 14.5, False, INK)]])
-rect(s, 0.90, 6.25, 11.6, 0.62, GREY)
-text(s, 1.10, 6.36, 11.2, 0.45,
+rect(s, 0.90, 6.18, 11.6, 0.72, GREY)
+text(s, 1.10, 6.32, 11.2, 0.50,
      [[("Investir 5 000 € pour étiqueter 4 M d'images avec un modèle qui trie peut-être "
         "des machines d'imagerie produirait 4 millions d'étiquettes fausses.",
         14, True, ROUGE)]])

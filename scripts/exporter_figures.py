@@ -39,8 +39,8 @@ EXTRAITS = {
         (106, 0): "planche_groupes_typiques.png",
     },
     "notebooks/2_approche_semi_supervisee.ipynb": {
-        (12, 0): "matrices_confusion.png",
-        (12, 1): "courbes_apprentissage.png",
+        (14, 0): "matrices_confusion.png",
+        (14, 1): "courbes_apprentissage.png",
     },
 }
 
@@ -81,17 +81,17 @@ def cadre(figsize, titre, sous_titre, haut=0.66):
     return fig, ax
 
 
-def graphe_apparie(nom, titre, sous_titre, libelles, rappel, f1, hauteur) -> None:
-    """Rappel et F1 côte à côte : deux séries, légende hors de la zone tracée
+def graphe_apparie(nom, titre, sous_titre, libelles, recall, f1, hauteur) -> None:
+    """Recall et F1 côte à côte : deux séries, légende hors de la zone tracée
     puisque les valeurs occupent la droite des barres."""
     fig, ax = cadre((9.5, hauteur), titre, sous_titre)
     y = np.arange(len(libelles))[::-1]
     epaisseur = 0.32
-    ax.barh(y + epaisseur / 2 + 0.012, rappel, height=epaisseur, color=BLEU,
-            label="Rappel cancer", zorder=3)
+    ax.barh(y + epaisseur / 2 + 0.012, recall, height=epaisseur, color=BLEU,
+            label="Recall cancer", zorder=3)
     ax.barh(y - epaisseur / 2 - 0.012, f1, height=epaisseur, color=ORANGE,
             label="F1 cancer", zorder=3)
-    for yi, r, f in zip(y, rappel, f1):
+    for yi, r, f in zip(y, recall, f1):
         ax.text(r + 0.014, yi + epaisseur / 2 + 0.012, nombre(r), va="center",
                 color=ENCRE, fontsize=10.5)
         ax.text(f + 0.014, yi - epaisseur / 2 - 0.012, nombre(f), va="center",
@@ -137,7 +137,7 @@ if __name__ == "__main__":
     graphe_choix_espace()
     graphe_apparie(
         "resultats_protocoles",
-        "Le rappel ne bouge pas : 2 cancers manqués sur 15 partout",
+        "Le recall ne bouge pas : 2 cancers manqués sur 15 partout",
         "Le gain de F1 vaut une seule image de test. Son intervalle de confiance "
         "[0,000 ; +0,115] touche zéro.",
         ["Supervisé\n67 images sûres", "Faible seul\n0 image experte",
